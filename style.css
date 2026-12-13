@@ -408,13 +408,40 @@ a{
   color:var(--white);
 }
 
+.hero.christmas{
+  padding-top:90px;
+}
+
+.hero.christmas::after{
+  background:url("imagens/natal.svg") repeat-x center top;
+  inset:0 0 auto;
+  height:76px;
+  transform:none;
+  animation:none;
+  opacity:1;
+}
+
+.app-callout{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px 20px;
+  margin-top:24px;
+  padding-top:18px;
+  border-top:1px solid #ffffff45;
+  font-size:18px;
+}
+
+.app-callout strong{
+  color:var(--gold);
+}
+
 .play-store-link{
   align-items:center;
   border-radius:10px;
   display:inline-flex;
   line-height:0;
-  max-width:320px;
-  min-height:60px;
+  max-width:239px;
   outline-offset:4px;
   text-decoration:none;
   transition:transform 0.2s ease,box-shadow 0.2s ease;
@@ -726,113 +753,26 @@ a{
   white-space:nowrap;
 }
 
-.plan-hover-showcase{
-  background:
-    radial-gradient(circle at 50% 45%,rgba(0,108,255,0.18),rgba(0,108,255,0) 34%),
-    linear-gradient(135deg,#06172f,#0b2447);
-  border:1px solid rgba(255,255,255,0.12);
-  border-radius:8px;
-  box-shadow:0 22px 48px rgba(7,27,54,0.18);
-  color:var(--white);
+.plan-guide{
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  isolation:isolate;
-  margin:0 auto 32px;
-  min-height:300px;
-  overflow:hidden;
-  position:relative;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));
+  list-style:none;
+  gap:20px;
+  margin:28px 0 46px;
+  padding:0;
+  color:var(--muted);
+  line-height:1.5;
 }
 
-.showcase-center{
-  align-content:center;
-  display:grid;
-  inset:0;
-  justify-items:center;
-  pointer-events:none;
-  position:absolute;
-  text-align:center;
-  z-index:2;
+.plan-guide li{
+  border-left:3px solid var(--gold);
+  padding-left:14px;
 }
 
-.showcase-center span{
-  color:var(--gold);
-  font-size:clamp(52px,10vw,116px);
-  font-weight:900;
-  letter-spacing:0;
-  line-height:0.82;
-  text-shadow:0 0 28px rgba(255,179,26,0.28);
-}
-
-.showcase-center strong{
-  font-size:clamp(38px,7vw,84px);
-  letter-spacing:0;
-  line-height:0.95;
-  text-shadow:0 0 34px rgba(0,163,255,0.36);
-}
-
-.showcase-center small{
-  color:#cfe0f6;
-  font-size:14px;
-  font-weight:800;
-  margin-top:14px;
-  max-width:320px;
-}
-
-.showcase-plan{
-  background:transparent;
-  border:0;
-  color:var(--white);
-  cursor:pointer;
-  min-height:300px;
-  overflow:hidden;
-  position:relative;
-}
-
-.showcase-plan::after{
-  background:linear-gradient(180deg,rgba(6,23,47,0.18),rgba(6,23,47,0.84));
-  content:"";
-  inset:0;
-  position:absolute;
-  transition:background 0.28s ease;
-}
-
-.showcase-plan img{
-  height:100%;
-  inset:0;
-  object-fit:cover;
-  opacity:0.42;
-  position:absolute;
-  transform:scale(1.05);
-  transition:opacity 0.35s ease,transform 0.35s ease,filter 0.35s ease;
-  width:100%;
-}
-
-.showcase-plan span{
-  background:rgba(255,255,255,0.1);
-  border:1px solid rgba(255,255,255,0.18);
-  border-radius:999px;
-  bottom:18px;
-  font-weight:900;
-  left:50%;
-  padding:8px 12px;
-  position:absolute;
-  transform:translateX(-50%);
-  white-space:nowrap;
-  z-index:1;
-}
-
-.showcase-plan:hover img,
-.showcase-plan:focus-visible img,
-.showcase-plan.is-active img{
-  filter:saturate(1.18);
-  opacity:0.82;
-  transform:scale(1.13);
-}
-
-.showcase-plan:hover::after,
-.showcase-plan:focus-visible::after,
-.showcase-plan.is-active::after{
-  background:linear-gradient(180deg,rgba(6,23,47,0.04),rgba(6,23,47,0.52));
+.plan-guide strong{
+  display:block;
+  color:var(--blue);
+  font-size:18px;
 }
 
 .plans-grid{
@@ -840,26 +780,6 @@ a{
   display:grid;
   gap:24px;
   grid-template-columns:repeat(3,1fr);
-}
-
-.plans-grid.is-carousel{
-  cursor:grab;
-  display:block;
-  min-height:var(--carousel-height,620px);
-  overflow:hidden;
-  padding:26px 0 34px;
-  perspective:1200px;
-  position:relative;
-  touch-action:pan-y;
-  user-select:none;
-}
-
-.plans-grid.is-carousel:active{
-  cursor:grabbing;
-}
-
-.plans-grid.is-carousel::-webkit-scrollbar{
-  display:none;
 }
 
 .plan-card{
@@ -873,14 +793,8 @@ a{
   flex-direction:column;
   padding:30px;
   position:relative;
-  transform:perspective(900px) rotateX(var(--card-tilt-y,0deg)) rotateY(var(--card-tilt-x,0deg));
   transition:transform 0.24s ease,box-shadow 0.24s ease,border-color 0.24s ease;
   will-change:transform;
-}
-
-.plan-card.is-tilting{
-  border-color:rgba(0,108,255,0.42);
-  box-shadow:0 24px 48px rgba(7,27,54,0.14),0 0 34px rgba(0,163,255,0.12);
 }
 
 .plan-card::after{
@@ -920,67 +834,9 @@ a{
   margin-bottom:12px;
 }
 
-.plans-grid.is-carousel .plan-card{
-  left:50%;
-  max-width:430px;
-  min-width:min(86vw,340px);
-  position:absolute;
-  top:26px;
-  transform:translateX(-50%) translateZ(-340px) scale(0.78);
-  transform-origin:center;
-  transition:border-color 0.52s ease,box-shadow 0.52s ease,filter 0.52s ease,opacity 0.52s ease,transform 0.52s cubic-bezier(0.22,1,0.36,1),z-index 0.52s ease;
-  width:32%;
-  will-change:transform,opacity,filter;
-  z-index:1;
-}
-
 .plan-card.featured{
   border:2px solid var(--blue);
   box-shadow:0 22px 44px rgba(0,108,255,0.16);
-  transform:perspective(900px) rotateX(var(--card-tilt-y,0deg)) rotateY(var(--card-tilt-x,0deg)) translateY(-10px);
-}
-
-.plans-grid.is-carousel .plan-card.featured{
-  transform:translateX(-50%) translateZ(-340px) scale(0.78);
-}
-
-.plans-grid.is-carousel .plan-card.is-active{
-  border-color:var(--blue);
-  box-shadow:0 30px 60px rgba(0,108,255,0.2);
-  filter:none;
-  opacity:1;
-  transform:translateX(-50%) translateZ(110px) rotateY(0deg) scale(1);
-  z-index:5;
-}
-
-.plans-grid.is-carousel .plan-card.featured.is-active{
-  transform:translateX(-50%) translateZ(110px) rotateY(0deg) scale(1);
-}
-
-.plans-grid.is-carousel .plan-card.is-prev{
-  filter:blur(1.5px) saturate(0.82);
-  opacity:0.64;
-  transform:translateX(-122%) translateZ(-170px) rotateY(52deg) scale(0.82);
-  z-index:3;
-}
-
-.plans-grid.is-carousel .plan-card.is-next{
-  filter:blur(1.5px) saturate(0.82);
-  opacity:0.64;
-  transform:translateX(22%) translateZ(-170px) rotateY(-52deg) scale(0.82);
-  z-index:3;
-}
-
-.plans-grid.is-carousel .plan-card.is-hidden{
-  filter:blur(4px) saturate(0.7);
-  opacity:0;
-  pointer-events:none;
-  transform:translateX(-50%) translateZ(-460px) rotateY(90deg) scale(0.68);
-  z-index:1;
-}
-
-.plans-grid.is-carousel.is-dragging .plan-card{
-  transition-duration:0.22s;
 }
 
 .featured-label{
@@ -1179,17 +1035,8 @@ a{
   max-width:940px;
 }
 
-.combo-grid.is-carousel .plan-card{
-  max-width:520px;
-  width:48%;
-}
-
 .premium-tv-card{
   background:linear-gradient(180deg,#ffffff,#f7fbff);
-}
-
-.compact-plan-head{
-  display:none;
 }
 
 .tv-logo-row{
@@ -1227,100 +1074,6 @@ a{
 
 .tv-logo.sportv{
   color:#ffffff;
-}
-
-.compact-plan-card{
-  cursor:pointer;
-  min-height:0;
-}
-
-.compact-plan-card .plan-media,
-.compact-plan-card .plan-kicker,
-.compact-plan-card .plan-speed,
-.compact-plan-card h3,
-.compact-plan-card .plan-fit,
-.compact-plan-card .plan-service-row,
-.compact-plan-card ul,
-.compact-plan-card .plan-price,
-.compact-plan-card .btn-plan{
-  opacity:0;
-  transform:translateY(10px);
-  transition:opacity 0.22s ease,transform 0.22s ease,max-height 0.22s ease,margin 0.22s ease;
-  max-height:0;
-  margin-bottom:0;
-  overflow:hidden;
-  pointer-events:none;
-}
-
-.compact-plan-card .compact-plan-head{
-  display:grid;
-  gap:7px;
-  margin:4px 0 14px;
-  text-align:center;
-}
-
-.compact-plan-card .compact-plan-head strong{
-  color:var(--navy);
-  font-size:clamp(22px,4vw,30px);
-  line-height:1.05;
-  text-transform:uppercase;
-}
-
-.compact-plan-card .compact-plan-head small{
-  color:var(--muted);
-  font-size:13px;
-  font-weight:800;
-}
-
-.compact-plan-card .tv-logo-row{
-  justify-content:center;
-  margin:14px 0 6px;
-}
-
-.compact-plan-card:hover,
-.compact-plan-card:focus-within,
-.compact-plan-card.is-expanded{
-  cursor:auto;
-}
-
-.compact-plan-card:hover .compact-plan-head,
-.compact-plan-card:focus-within .compact-plan-head,
-.compact-plan-card.is-expanded .compact-plan-head{
-  display:none;
-}
-
-.compact-plan-card:hover .plan-media,
-.compact-plan-card:hover .plan-kicker,
-.compact-plan-card:hover .plan-speed,
-.compact-plan-card:hover h3,
-.compact-plan-card:hover .plan-fit,
-.compact-plan-card:hover .plan-service-row,
-.compact-plan-card:hover ul,
-.compact-plan-card:hover .plan-price,
-.compact-plan-card:hover .btn-plan,
-.compact-plan-card:focus-within .plan-media,
-.compact-plan-card:focus-within .plan-kicker,
-.compact-plan-card:focus-within .plan-speed,
-.compact-plan-card:focus-within h3,
-.compact-plan-card:focus-within .plan-fit,
-.compact-plan-card:focus-within .plan-service-row,
-.compact-plan-card:focus-within ul,
-.compact-plan-card:focus-within .plan-price,
-.compact-plan-card:focus-within .btn-plan,
-.compact-plan-card.is-expanded .plan-media,
-.compact-plan-card.is-expanded .plan-kicker,
-.compact-plan-card.is-expanded .plan-speed,
-.compact-plan-card.is-expanded h3,
-.compact-plan-card.is-expanded .plan-fit,
-.compact-plan-card.is-expanded .plan-service-row,
-.compact-plan-card.is-expanded ul,
-.compact-plan-card.is-expanded .plan-price,
-.compact-plan-card.is-expanded .btn-plan{
-  max-height:900px;
-  opacity:1;
-  overflow:visible;
-  pointer-events:auto;
-  transform:none;
 }
 
 .addons-grid{
@@ -2180,12 +1933,12 @@ a{
 }
 
 .float-link.whatsapp{
-  background:#20bf61;
+  background-color:#20bf61;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12.03 2.75a9.1 9.1 0 0 0-7.8 13.78l-1.04 3.8 3.9-1.02a9.1 9.1 0 1 0 4.94-16.56Zm0 1.73a7.37 7.37 0 0 1 6.24 11.3 7.37 7.37 0 0 1-9.75 2.36l-.35-.2-2.32.61.62-2.25-.23-.37a7.37 7.37 0 0 1 5.79-11.45Zm-3.17 3.7c-.15 0-.4.06-.61.3-.21.23-.8.78-.8 1.9s.82 2.2.94 2.36c.11.15 1.6 2.56 3.96 3.49 1.96.77 2.36.62 2.79.58.43-.04 1.38-.56 1.58-1.1.2-.55.2-1.02.14-1.12-.06-.1-.22-.16-.46-.28-.24-.12-1.39-.68-1.6-.76-.22-.08-.38-.12-.54.12-.16.24-.62.76-.76.92-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.26Z'/%3E%3C/svg%3E");
 }
 
 .float-link.instagram{
-  background:linear-gradient(135deg,#5b3fd6,#d62976,#ff9f1c);
+  background-color:#d62976;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7.8 2.75h8.4a5.06 5.06 0 0 1 5.05 5.05v8.4a5.06 5.06 0 0 1-5.05 5.05H7.8a5.06 5.06 0 0 1-5.05-5.05V7.8A5.06 5.06 0 0 1 7.8 2.75Zm0 1.8A3.25 3.25 0 0 0 4.55 7.8v8.4a3.25 3.25 0 0 0 3.25 3.25h8.4a3.25 3.25 0 0 0 3.25-3.25V7.8a3.25 3.25 0 0 0-3.25-3.25H7.8Zm4.2 3.1a4.35 4.35 0 1 1 0 8.7 4.35 4.35 0 0 1 0-8.7Zm0 1.8a2.55 2.55 0 1 0 0 5.1 2.55 2.55 0 0 0 0-5.1Zm4.55-2.05a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1Z'/%3E%3C/svg%3E"),linear-gradient(135deg,#5b3fd6,#d62976,#ff9f1c);
   background-size:28px 28px,100% 100%;
 }
@@ -2287,10 +2040,6 @@ a{
   .app-feature-grid,
   .addons-grid{
     grid-template-columns:repeat(2,1fr);
-  }
-
-  .plans-grid.is-carousel .plan-card{
-    width:46%;
   }
 
   .install-guide{
@@ -2445,55 +2194,8 @@ a{
     width:100%;
   }
 
-  .plan-hover-showcase{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    min-height:420px;
-  }
-
-  .showcase-plan{
-    min-height:210px;
-  }
-
-  .showcase-center{
-    padding:0 18px;
-  }
-
-  .plans-grid.is-carousel .plan-card,
-  .combo-grid.is-carousel .plan-card{
-    max-width:360px;
-    min-width:0;
-    width:72%;
-  }
-
-  .plans-grid.is-carousel{
-    min-height:var(--carousel-height,570px);
-    padding:22px 0 32px;
-    perspective:900px;
-  }
-
-  .plans-grid.is-carousel .plan-card.is-active,
-  .plans-grid.is-carousel .plan-card.featured.is-active{
-    transform:translateX(-50%) translateZ(70px) rotateY(0deg) scale(0.96);
-  }
-
-  .plans-grid.is-carousel .plan-card.is-prev{
-    filter:blur(1.8px) saturate(0.8);
-    opacity:0.56;
-    transform:translateX(-104%) translateZ(-130px) rotateY(56deg) scale(0.76);
-  }
-
-  .plans-grid.is-carousel .plan-card.is-next{
-    filter:blur(1.8px) saturate(0.8);
-    opacity:0.56;
-    transform:translateX(4%) translateZ(-130px) rotateY(-56deg) scale(0.76);
-  }
-
   .combo-grid{
     max-width:none;
-  }
-
-  .combo-grid.is-carousel .plan-card{
-    width:72%;
   }
 
   .addons-grid{
@@ -2635,35 +2337,6 @@ a{
     width:calc(100% + 4px);
   }
 
-  .plan-hover-showcase{
-    border-radius:8px;
-    grid-template-columns:1fr 1fr;
-    min-height:360px;
-  }
-
-  .showcase-plan{
-    min-height:180px;
-  }
-
-  .showcase-plan span{
-    bottom:12px;
-    font-size:13px;
-    padding:7px 10px;
-  }
-
-  .showcase-center span{
-    font-size:54px;
-  }
-
-  .showcase-center strong{
-    font-size:38px;
-  }
-
-  .showcase-center small{
-    font-size:12px;
-    max-width:210px;
-  }
-
   .tv-logo-row{
     gap:8px;
   }
@@ -2685,20 +2358,6 @@ a{
     font-size:14px;
     white-space:normal;
     word-break:break-word;
-  }
-
-  .plans-grid.is-carousel .plan-card,
-  .combo-grid.is-carousel .plan-card{
-    max-width:305px;
-    width:68%;
-  }
-
-  .plans-grid.is-carousel .plan-card.is-prev{
-    transform:translateX(-102%) translateZ(-120px) rotateY(58deg) scale(0.74);
-  }
-
-  .plans-grid.is-carousel .plan-card.is-next{
-    transform:translateX(2%) translateZ(-120px) rotateY(-58deg) scale(0.74);
   }
 
   .plan-speed strong{
@@ -2742,7 +2401,6 @@ a{
   .header-cta,
   .float-link,
   .faq-link-grid a,
-  .plans-grid.is-carousel .plan-card,
   .reveal-item{
     transition:none;
   }

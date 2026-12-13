@@ -19,7 +19,7 @@
     }
   </script>
   <link rel="icon" href="imagens/logo.png">
-  <link rel="stylesheet" href="style.css?v=20260812-10">
+  <link rel="stylesheet" href="style.css?v=20261213-1">
 </head>
 
 <body>
@@ -72,8 +72,11 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="#planos">Ver planos</a>
           <a class="btn btn-secondary" href="https://wa.me/5511914973216?text=Olá,%20quero%20consultar%20disponibilidade%20da%20SG%20Fibra" target="_blank" rel="noopener">Consultar disponibilidade</a>
+        </div>
+        <div class="app-callout">
+          <strong>Baixe o app SG Fibra</strong>
           <a class="play-store-link" href="https://play.google.com/store/apps/details?id=br.com.sgfibra.app" target="_blank" rel="noopener" aria-label="Instalar aplicativo SG Fibra pela Google Play">
-            <img src="imagens/google-play-badge.svg" alt="Disponível no Google Play">
+            <img src="imagens/google-play-badge.svg?v=2" width="239" height="71" alt="Disponível no Google Play">
           </a>
         </div>
 
@@ -142,41 +145,16 @@
         <a class="daily-promo-action" href="https://wa.me/5511914973216?text=Ol%C3%A1%2C%20quero%20contratar%20o%20plano%20promocional%20de%20300%20Mega%20por%20R%24%2069%2C99." target="_blank" rel="noopener">Contratar 300 Mega</a>
       </article>
 
-      <section class="plan-hover-showcase" aria-label="Vitrine interativa de planos">
-        <div class="showcase-center">
-          <span>SG</span>
-          <strong>Fibra</strong>
-          <small id="showcase-caption">Passe nos planos ou toque para comparar</small>
-        </div>
-
-        <button class="showcase-plan is-active" type="button" data-title="500 Mega" data-caption="Internet fibra para streaming, jogos e familia conectada.">
-          <img src="imagens/bg.jpg" alt="">
-          <span>500 Mega</span>
-        </button>
-
-        <button class="showcase-plan" type="button" data-title="700 Mega" data-caption="Mais escolhido para downloads, home office e varios dispositivos.">
-          <img src="imagens/plano-tv-esportes.jpg" alt="">
-          <span>700 Mega</span>
-        </button>
-
-        <button class="showcase-plan" type="button" data-title="800 Mega + TV" data-caption="Pacote premium com Globoplay, Telecine e Premiere.">
-          <img src="imagens/plano-tv-cinema.jpg" alt="">
-          <span>800 Mega + TV</span>
-        </button>
-
-        <button class="showcase-plan" type="button" data-title="VoIP" data-caption="Telefone fixo via internet para casa ou pequeno negocio.">
-          <img src="imagens/plano-voip.jpg" alt="">
-          <span>VoIP</span>
-        </button>
-      </section>
+      <ul class="plan-guide" aria-label="Compare os planos">
+        <li><strong>500 Mega</strong>Internet fibra para streaming, jogos e família conectada.</li>
+        <li><strong>700 Mega</strong>Mais escolhido para downloads, home office e vários dispositivos.</li>
+        <li><strong>800 Mega + TV</strong>Pacote premium com Globoplay, Telecine e Premiere.</li>
+        <li><strong>VoIP</strong>Telefone fixo via internet para casa ou pequeno negócio.</li>
+      </ul>
 
       <div class="plans-grid">
-        <article class="plan-card tv-plan-card compact-plan-card">
+        <article class="plan-card tv-plan-card">
           <img class="plan-media" src="imagens/plano-tv-esportes.jpg" alt="Futebol e programação esportiva no plano de TV">
-          <div class="compact-plan-head">
-            <strong>700 mega + TV</strong>
-            <small>Toque para ver detalhes</small>
-          </div>
           <span class="plan-kicker">Internet + TV</span>
           <div class="plan-speed">
             <strong>700</strong>
@@ -209,13 +187,9 @@
           <a class="btn btn-plan" href="https://wa.me/5511914973216?text=Olá,%20quero%20contratar%20o%20plano%20700%20mega%20com%20Globoplay,%20Telecine%20e%20Premiere%20da%20SG%20Fibra" target="_blank" rel="noopener">Contratar 700 mega + TV</a>
         </article>
 
-        <article class="plan-card featured premium-tv-card compact-plan-card">
+        <article class="plan-card featured premium-tv-card">
           <span class="featured-label">Mais completo</span>
           <img class="plan-media" src="imagens/plano-tv-cinema.jpg" alt="Filmes e cinema em casa no plano de TV">
-          <div class="compact-plan-head">
-            <strong>800 mega + TV</strong>
-            <small>Toque para ver detalhes</small>
-          </div>
           <span class="plan-kicker">Pacote premium</span>
           <div class="plan-speed">
             <strong>800</strong>
@@ -248,12 +222,8 @@
           <a class="btn btn-plan" href="https://wa.me/5511914973216?text=Olá,%20quero%20contratar%20o%20plano%20800%20mega%20com%20Globoplay,%20Telecine%20e%20Premiere%20da%20SG%20Fibra" target="_blank" rel="noopener">Contratar 800 mega + TV</a>
         </article>
 
-        <article class="plan-card phone-plan-card compact-plan-card">
+        <article class="plan-card phone-plan-card">
           <img class="plan-media" src="imagens/plano-voip.jpg" alt="Telefone fixo VoIP com internet fibra">
-          <div class="compact-plan-head">
-            <strong>Telefone VoIP</strong>
-            <small>Toque para ver detalhes</small>
-          </div>
           <span class="plan-kicker">Telefone fixo</span>
           <h3>VoIP para telefone fixo</h3>
           <p class="plan-fit">Tenha telefone fixo via VoIP junto ao atendimento SG Fibra.</p>
@@ -463,7 +433,7 @@
     <a class="float-link instagram" href="https://www.instagram.com/sgfibra.oficial/" target="_blank" rel="noopener" aria-label="Abrir Instagram">IG</a>
   </div>
 
-  <script src="script.js?v=20260812-10"></script>
+  <script src="script.js?v=20261213-1"></script>
 </body>
 
 </html>

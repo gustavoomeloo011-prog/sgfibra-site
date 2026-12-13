@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 76" width="360" height="76">
+  <defs>
+    <radialGradient id="gold" cx=".3" cy=".25" r=".8">
+      <stop stop-color="#fff7c8"/><stop offset=".48" stop-color="#ffbf30"/><stop offset="1" stop-color="#ad5805"/>
+    </radialGradient>
+    <radialGradient id="blue" cx=".3" cy=".25" r=".8">
+      <stop stop-color="#dbfaff"/><stop offset=".5" stop-color="#138aff"/><stop offset="1" stop-color="#003789"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffe694" stop-opacity=".8"/><stop offset="1" stop-color="#ffb31a" stop-opacity="0"/>
+    </radialGradient>
+    <g id="light">
+      <circle r="15" fill="url(#glow)"/><circle r="3" fill="#fff6cd"/>
+    </g>
+    <g id="ball">
+      <rect x="-4" y="-16" width="8" height="6" rx="1" fill="#ffdc7f"/>
+      <circle r="12"/>
+      <path d="M-11 -4Q0 5 11 -4M-11 2Q0 11 11 2" stroke="#fff" stroke-opacity=".8" fill="none"/>
+    </g>
+  </defs>
+  <path d="M0 3Q90 38 180 3Q270 38 360 3M90 20v18M270 20v10M180 3v21" stroke="#f8d58b" fill="none"/>
+  <use href="#ball" x="90" y="52" fill="url(#gold)"/>
+  <use href="#ball" x="270" y="44" fill="url(#blue)"/>
+  <path fill="url(#gold)" d="M180 19l4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1z"/>
+  <use href="#light" x="30" y="13"/><use href="#light" x="60" y="19"/>
+  <use href="#light" x="120" y="19"/><use href="#light" x="150" y="13"/>
+  <use href="#light" x="210" y="13"/><use href="#light" x="240" y="19"/>
+  <use href="#light" x="300" y="19"/><use href="#light" x="330" y="13"/>
+</svg>
