@@ -2418,3 +2418,57 @@ a{
     transform:none;
   }
 }
+
+.brand.christmas::after,
+.hero.christmas picture::after{
+  background:url("imagens/gorro.svg") center/contain no-repeat;
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  filter:drop-shadow(0 2px 3px #06172f55);
+  aspect-ratio:4/3;
+  z-index:2;
+}
+.brand.christmas::after{width:34px;left:2px;top:-10px}
+.hero.christmas picture::after{width:35%;left:6%;top:-21%}
+.hero.christmas picture img.is-visible{animation:none}
+.app-combos{margin:48px 0;color:var(--navy)}
+.app-combos h2{font-size:clamp(26px,3vw,40px);line-height:1.12;margin:8px 0 12px}
+.app-combos p{color:#425973;line-height:1.55}
+.app-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:24px}
+.app-options article{
+  display:flex;
+  flex-direction:column;
+  border:1px solid var(--line);
+  box-shadow:0 10px 28px #06172f0d;
+  background:white;
+  border-radius:14px;
+  overflow:hidden;
+}
+.app-options h3{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:24px 16px;
+  font-size:21px;
+  color:white;
+  background:radial-gradient(circle at 95% -10%,#ffffff33 0 28%,transparent 29% 37%,#ffffff14 38% 50%,transparent 51%),linear-gradient(120deg,var(--navy),var(--accent));
+}
+.app-options svg{width:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.app-options strong{margin:18px 16px 6px;color:var(--accent)}
+.app-options p{margin:0 16px 18px;font-size:15px}
+.app-options a{
+  margin:auto 12px 12px;
+  padding:14px 4px;
+  text-align:center;
+  font-weight:700;
+  font-size:14px;
+  border-radius:8px;
+  color:var(--navy);
+  background:#edf5ff;
+  text-decoration:none;
+}
+.app-options a:is(:hover,:focus-visible){background:var(--navy);color:white}
+@media(max-width:1140px){.app-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.app-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.app-options{grid-template-columns:1fr}.app-options h3{padding:16px}}

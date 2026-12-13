@@ -164,8 +164,8 @@ function vencimentoDayFor(value) {
 
 function availabilityLabelFor(value) {
   const options = {
-    manha: "Manha das 09h as 12h",
-    tarde: "Tarde das 12h as 17h",
+    manha: "Manhã das 9h às 12h",
+    tarde: "Tarde das 12h às 17h",
     total: "Disponibilidade total"
   };
   return options[clean(value, 20).toLowerCase()] || "";
@@ -664,15 +664,31 @@ function retryJob(id) {
 }
 
 function htmlPage(csrf, nonce = "") {
-  const planOptions = publicPlanEntries().map(([key, plan]) => (
-    `<label class="plan-option"><input type="radio" name="plan" value="${escapeHtml(key)}" required><span>${escapeHtml(plan.name || key)}</span></label>`
-  )).join("");
+  const now = Date.now();
+  const christmas = now >= Date.parse("2026-12-01T00:00:00-03:00") &&
+    now < Date.parse("2027-01-01T00:00:00-03:00");
+  const suggestions = {
+    "300": "Para navegar, estudar e usar redes sociais.",
+    "500": "Para assistir a filmes e fazer videochamadas.",
+    "700": "Para vários aparelhos conectados ao mesmo tempo."
+  };
+  const planOptions = publicPlanEntries().map(([key, plan]) => {
+    const name = plan.name || key;
+    const tip = internetOnlyPlans[key]?.name === name ? suggestions[key] : "";
+    return `<label class="plan-option">
+      <input type="radio" name="plan" value="${escapeHtml(key)}" required>
+      <span class="technology">Fibra óptica</span>
+      <strong>${escapeHtml(name)}</strong>
+      ${tip ? `<span>${tip}</span>` : ""}
+      <span class="choice">Selecionar plano</span>
+    </label>`;
+  }).join("");
 
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>&Aacute;rea de cadastro</title>
   <link rel="icon" href="/logo.png" type="image/png">
@@ -683,7 +699,28 @@ function htmlPage(csrf, nonce = "") {
     main{min-height:100vh;padding:30px 5%;display:grid;place-items:center}.wrap{width:min(100%,980px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 24px 60px rgba(7,27,54,.22);overflow:hidden}
     header{background:linear-gradient(120deg,var(--navy),#0b3b78);color:#fff;padding:34px}.header-brand{align-items:center;display:flex;gap:14px;margin-bottom:18px}.header-brand img{background:#fff;border-radius:8px;box-shadow:0 12px 28px rgba(0,0,0,.18);height:72px;object-fit:contain;padding:6px;width:112px}.header-brand span{color:var(--gold);font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:1.4px}.header-brand strong{display:block;color:#fff;font-size:22px;letter-spacing:0;text-transform:none}h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:10px 0}header p{color:#d7e6f8;max-width:720px;margin:0}
     form{display:grid;gap:18px;padding:28px}.grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}label{display:grid;gap:7px;color:#263f5c;font-weight:800;font-size:14px}input,select,textarea{border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px;min-height:46px;padding:12px;background:#f8fbff;color:#102033}textarea{min-height:86px;resize:vertical}.full{grid-column:1/-1}.uppercase-input{text-transform:uppercase}
-    .plans{background:#f8fbff;border:1px solid var(--line);border-radius:8px;padding:16px}.plan-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.plan-option{display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+    .wrap,form,.grid,label,input,select,textarea,.documents,.plans{min-width:0}
+    form,.grid,.documents,label{grid-template-columns:minmax(0,1fr)}
+    @media(min-width:721px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    header.christmas{background:url("/natal.svg") repeat-x center top,linear-gradient(120deg,var(--navy),#0b3b78);padding-top:84px}
+    h2,legend{font-size:20px;color:var(--navy);margin:8px 0 0;font-weight:800;padding:0}
+    h2{border-left:4px solid var(--gold);padding-left:10px}
+    .plans{margin:10px 0;border:0;padding:0}
+    .plan-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+    .plans p,#cep-status{color:#475f7a;font-size:15px;margin:6px 0 14px}
+    .plan-option{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px;cursor:pointer;
+      background:linear-gradient(145deg,#fff,#f1f7ff);border:2px solid var(--line);border-radius:14px;
+      box-shadow:0 6px 16px #06172f0a;color:#415875;font-weight:400;overflow-wrap:anywhere}
+    .technology{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#075abd}
+    .plan-option strong{color:var(--navy);font-size:27px;line-height:1.1}
+    .plan-option input{position:absolute;right:14px;top:14px;margin:0;width:21px;height:21px;min-height:0;accent-color:#075abd}
+    .choice{margin-top:auto;padding-top:10px;color:#075abd;font-weight:bold}
+    .plan-option:has(:checked){border-color:var(--blue);background:#eaf4ff;box-shadow:0 6px 18px #006cff1c}
+    .plan-option:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+    .plan-option input:checked ~ .choice{font-size:0}
+    .plan-option input:checked ~ .choice::after{content:"Plano selecionado";font-size:14px}
+    input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+    .documents input{width:100%}
     .documents{background:#fff8e8;border:1px solid #ffd98a;border-radius:8px;display:grid;gap:12px;padding:16px}.documents p{color:#5f3a00;margin:0}.documents input[type=file]{background:#fff;border-style:dashed;padding:10px}
     .success-modal{position:fixed;inset:0;background:rgba(3,12,26,.94);display:none;z-index:20;align-items:center;justify-content:center;padding:18px;overflow:auto}.success-modal.is-open{display:flex}
     .consent{display:flex;align-items:flex-start;gap:10px;font-weight:700;color:#39536f}.consent input{min-height:auto;margin-top:4px}.hidden{display:none}
@@ -694,7 +731,7 @@ function htmlPage(csrf, nonce = "") {
 <body>
 <main>
   <section class="wrap">
-    <header>
+    <header class="${christmas ? "christmas" : ""}">
       <div class="header-brand">
         <img src="/logo.png" alt="SG Fibra">
         <div>
@@ -709,35 +746,43 @@ function htmlPage(csrf, nonce = "") {
       <input type="hidden" name="csrf" value="${escapeHtml(csrf)}">
       <input class="hidden" name="website" tabindex="-1" autocomplete="off">
       <div class="grid">
+        <h2 class="full">Dados pessoais</h2>
         <label>Nome completo<input name="nome" autocomplete="name" autocapitalize="characters" class="uppercase-input" required></label>
-        <label>CPF<input name="cpfcnpj" inputmode="numeric" autocomplete="off" required></label>
+        <label>CPF<input name="cpfcnpj" placeholder="000.000.000-00" minlength="14" inputmode="numeric" autocomplete="off" required></label>
         <label>RG<input name="rg" autocomplete="off" required></label>
         <label>Data de nascimento<input name="datanasc" inputmode="numeric" autocomplete="bday" placeholder="DD/MM/AAAA" maxlength="10" required></label>
         <label>Sexo<select name="sexo" required><option value="">Selecione</option><option value="F">Feminino</option><option value="M">Masculino</option></select></label>
-        <label>Estado civil<select name="estadocivil" required><option value="">Selecione</option><option value="S">Solteiro(a)</option><option value="C">Casado(a)</option><option value="D">Divorciado(a)</option><option value="V">Viuvo(a)</option></select></label>
-        <label>Celular/WhatsApp<input name="celular" type="tel" autocomplete="tel" required></label>
+        <label>Estado civil<select name="estadocivil" required><option value="">Selecione</option><option value="S">Solteiro(a)</option><option value="C">Casado(a)</option><option value="D">Divorciado(a)</option><option value="V">Viúvo(a)</option></select></label>
+        <label>Celular/WhatsApp<input name="celular" type="tel" placeholder="(11) 90000-0000" minlength="15" autocomplete="tel" required></label>
         <label class="full">E-mail<input name="email" type="email" autocomplete="email" required></label>
-        <label>Vencimento<select name="vencimento" required><option value="">Selecione</option><option value="5">Dia 5</option><option value="10">Dia 10</option><option value="20">Dia 20</option><option value="30">Dia 30</option></select></label>
-        <label>Disponibilidade para instalaÃ§Ã£o<select name="disponibilidade" required><option value="">Selecione</option><option value="manha">ManhÃ£ das 09h - 12h</option><option value="tarde">Tarde das 12h - 17h</option><option value="total">Total</option></select></label>
-        <label>CEP<input name="cep" inputmode="numeric" autocomplete="postal-code" required></label>
-        <label>Numero<input name="numero" required></label>
-        <label class="full">Rua<input name="logradouro" required></label>
+        <h2 class="full">Pagamento e instalação</h2>
+        <label>Dia de vencimento da fatura<select name="vencimento" required><option value="">Selecione</option><option value="5">Dia 5</option><option value="10">Dia 10</option><option value="20">Dia 20</option><option value="30">Dia 30</option></select></label>
+        <label>Disponibilidade para instalação<select name="disponibilidade" required><option value="">Selecione</option><option value="manha">Manhã, das 9h às 12h</option><option value="tarde">Tarde, das 12h às 17h</option><option value="total">Manhã ou tarde</option></select></label>
+        <h2 class="full">Endereço de instalação</h2>
+        <label>CEP<input aria-describedby="cep-status" minlength="9" placeholder="00000-000" name="cep" inputmode="numeric" autocomplete="postal-code" required></label>
+        <label>Número<input name="numero" required></label>
+        <div class="full" id="cep-status" role="status">Digite o CEP para buscar o endereço automaticamente.</div>
+        <label class="full">Rua ou avenida<input name="logradouro" autocomplete="address-line1" required></label>
         <label>Bairro<input name="bairro" required></label>
         <label>Cidade<input name="cidade" required></label>
         <label>UF<input name="uf" maxlength="2" required></label>
-        <label>Complemento<input name="complemento"></label>
-        <label class="full">Ponto de referencia<textarea name="pontoreferencia"></textarea></label>
+        <label>Complemento (opcional)<input name="complemento"></label>
+        <label class="full">Ponto de referência (opcional)<textarea name="pontoreferencia"></textarea></label>
       </div>
-      ${planOptions ? `<div class="plans"><strong>Plano de interesse</strong><div class="plan-list">${planOptions}</div></div>` : ""}
+      ${planOptions ? `<fieldset class="plans">
+        <legend>Escolha seu plano de internet</legend>
+        <p>Toque ou clique no plano que deseja contratar.</p>
+        <div class="plan-list">${planOptions}</div>
+      </fieldset>` : ""}
       <div class="documents">
         <strong>Documento com foto</strong>
-        <p>Envie frente e verso do documento para seguranca, comprovacao do cadastro e ativacao do contrato. Voce pode escolher um arquivo ou tirar uma foto pela camera.</p>
+        <p>Para confirmar o cadastro, envie duas fotos legíveis, uma da frente e outra do verso. Mostre o documento inteiro, sem reflexos. Use JPG, PNG ou WebP de até ${MAX_UPLOAD_BYTES / 1048576} MB por foto.</p>
         <label>Frente do documento<input name="documento_frente" type="file" accept="image/jpeg,image/png,image/webp" required></label>
         <label>Verso do documento<input name="documento_verso" type="file" accept="image/jpeg,image/png,image/webp" required></label>
       </div>
       <label class="consent"><input type="checkbox" name="consent" value="1" required> Autorizo a SG Fibra a usar estes dados para cadastro, atendimento e consulta de disponibilidade.</label>
       <button type="submit">Enviar cadastro</button>
-      <div id="result" class="result"></div>
+      <div id="result" role="alert" class="result"></div>
     </form>
   </section>
 </main>
@@ -746,7 +791,7 @@ function htmlPage(csrf, nonce = "") {
     <img src="/logo.png" alt="SG Fibra">
     <strong id="success-title">Dados enviados com sucesso</strong>
     <span class="protocol" id="success-protocol">ID do contrato: -</span>
-    <p id="success-help">Confira seu e-mail para receber o contrato digital. Ele precisa ser assinado antes da chegada do tecnico.</p>
+    <p id="success-help">Guarde o número acima para acompanhar seu atendimento.</p>
     <button class="success-close" type="button" id="success-close">Fechar</button>
   </div>
 </div>
@@ -808,18 +853,50 @@ function htmlPage(csrf, nonce = "") {
     successModal.classList.remove("is-open");
     successModal.setAttribute("aria-hidden", "true");
   });
+  const cepStatus = document.querySelector("#cep-status");
+  const addressFields = { logradouro: "logradouro", bairro: "bairro", cidade: "localidade", uf: "uf" };
+  const filled = new Map();
+  let lookup = 0;
+  form.cep.addEventListener("input", () => {
+    lookup++;
+    cepStatus.textContent = "Digite o CEP para buscar o endereço automaticamente.";
+    for (const [field, value] of filled) {
+      if (field.value === value) field.value = "";
+    }
+    filled.clear();
+  });
   form.cep.addEventListener("blur", async () => {
     const cep = digits(form.cep.value);
     if (cep.length !== 8) return;
+    const request = ++lookup;
+    cepStatus.textContent = "Buscando endereço…";
     try {
       const response = await fetch("https://viacep.com.br/ws/" + cep + "/json/");
+      if (!response.ok) throw new Error();
       const data = await response.json();
-      if (data.erro) return;
-      form.logradouro.value = data.logradouro || form.logradouro.value;
-      form.bairro.value = data.bairro || form.bairro.value;
-      form.cidade.value = data.localidade || form.cidade.value;
-      form.uf.value = data.uf || form.uf.value;
-    } catch {}
+      if (request !== lookup) return;
+      if (data.erro) {
+        cepStatus.textContent = "CEP não encontrado. Confira o número ou preencha o endereço manualmente.";
+        return;
+      }
+      for (const [name, key] of Object.entries(addressFields)) {
+        const field = form.elements[name];
+        if (!field.value && data[key]) {
+          field.value = data[key];
+          filled.set(field, field.value);
+        }
+      }
+      cepStatus.textContent = "Confira o endereço e complete os campos que faltam.";
+    } catch {
+      if (request === lookup) cepStatus.textContent = "Não foi possível consultar o CEP. Preencha o endereço manualmente.";
+    }
+  });
+  form.querySelectorAll('input[type="file"]').forEach((field) => {
+    field.addEventListener("change", () => {
+      const file = field.files[0];
+      field.setCustomValidity(file && file.size > ${MAX_UPLOAD_BYTES} ? "Escolha uma foto de até ${MAX_UPLOAD_BYTES / 1048576} MB." : "");
+      field.reportValidity();
+    });
   });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -836,16 +913,18 @@ function htmlPage(csrf, nonce = "") {
       const data = await response.json();
       if (!response.ok) {
         const suffix = data.support ? " Código: " + data.support : "";
-        throw new Error((data.error || "Nao foi possivel enviar.") + suffix);
+        throw new Error((data.error || "Não foi possível enviar.") + suffix);
       }
       result.className = "result";
       result.innerHTML = "";
-      successTitle.textContent = data.message || "Cadastro concluido";
+      successTitle.textContent = data.message || "Cadastro concluído";
       successProtocol.textContent = data.protocol ? (data.protocolLabel || "ID do contrato") + ": " + data.protocol : "Cadastro recebido pela SG Fibra";
       successHelp.textContent = data.documentMessage || "Tire um print desta tela e envie para um atendente no WhatsApp para continuar o atendimento.";
       successModal.classList.add("is-open");
       successModal.setAttribute("aria-hidden", "false");
       form.reset();
+      form.cep.dispatchEvent(new Event("input"));
+      successClose.focus();
     } catch (error) {
       result.className = "result error";
       result.textContent = error.message;
@@ -887,7 +966,7 @@ async function readRawBody(req, maxBytes) {
 function parseMultipart(buffer, contentType) {
   const boundary = contentType.match(/boundary=([^;]+)/i)?.[1]?.replace(/^"|"$/g, "");
   if (!boundary) {
-    const error = new Error("Envio de arquivos invalido.");
+    const error = new Error("Envio de arquivos inválido.");
     error.status = 400;
     throw error;
   }
@@ -1387,11 +1466,11 @@ function validateDocumentFile(file, label) {
   if (file.buffer.length > MAX_UPLOAD_BYTES) return `${label}: arquivo maior que ${Math.round(MAX_UPLOAD_BYTES / 1024 / 1024)} MB.`;
   if (!allowedDocumentTypes.has(file.type)) return `${label}: envie JPG, PNG ou WEBP.`;
   const detected = detectImageType(file.buffer);
-  if (!detected) return `${label}: arquivo de imagem invalido.`;
-  if (detected.mime !== file.type) return `${label}: o tipo do arquivo nao confere com o conteudo enviado.`;
+  if (!detected) return `${label}: arquivo de imagem inválido.`;
+  if (detected.mime !== file.type) return `${label}: o tipo do arquivo não confere com o conteúdo enviado.`;
   const dimensions = imageDimensions(file.buffer, detected.ext);
-  if (!dimensions) return `${label}: nao foi possivel validar as dimensoes da imagem.`;
-  if (dimensions.width < 300 || dimensions.height < 200) return `${label}: imagem muito pequena para conferencia do documento.`;
+  if (!dimensions) return `${label}: não foi possível validar as dimensões da imagem.`;
+  if (dimensions.width < 300 || dimensions.height < 200) return `${label}: imagem muito pequena para conferência do documento.`;
   if (dimensions.width > 8000 || dimensions.height > 8000) return `${label}: imagem grande demais.`;
   return "";
 }
@@ -1767,47 +1846,47 @@ function enforceOfficialHost(req, res, url) {
     return true;
   }
 
-  json(res, 403, { error: "Use o dominio oficial do cadastro." });
+  json(res, 403, { error: "Use o domínio oficial do cadastro." });
   return true;
 }
 
 async function handleCadastro(req, res) {
-  if (!SGP_APP || !SGP_TOKEN) return json(res, 503, { error: "Cadastro aguardando configuracao da SG Fibra." });
-  if (!ensureOrigin(req)) return json(res, 403, { error: "Origem nao autorizada." });
+  if (!SGP_APP || !SGP_TOKEN) return json(res, 503, { error: "Cadastro aguardando configuração da SG Fibra." });
+  if (!ensureOrigin(req)) return json(res, 403, { error: "Origem não autorizada." });
   const session = getSession(req);
-  if (!session) return json(res, 403, { error: "Sessao expirada. Atualize a pagina." });
+  if (!session) return json(res, 403, { error: "Sessão expirada. Atualize a página." });
 
   let parsedRequest;
   try {
     parsedRequest = await readRequestData(req);
   } catch (error) {
-    return json(res, error.status || 400, { error: errorSummary(error) || "Envio invalido." });
+    return json(res, error.status || 400, { error: errorSummary(error) || "Envio inválido." });
   }
   const { data, files } = parsedRequest;
-  if (session.csrf !== String(data.csrf || "")) return json(res, 403, { error: "Sessao expirada. Atualize a pagina." });
-  if (data.website) return json(res, 400, { error: "Cadastro invalido." });
+  if (session.csrf !== String(data.csrf || "")) return json(res, 403, { error: "Sessão expirada. Atualize a página." });
+  if (data.website) return json(res, 400, { error: "Cadastro inválido." });
 
   const required = ["nome", "cpfcnpj", "rg", "datanasc", "sexo", "estadocivil", "celular", "email", "vencimento", "disponibilidade", "cep", "logradouro", "numero", "bairro", "cidade", "uf", "plan", "consent"];
-  if (required.some((field) => !data[field])) return json(res, 422, { error: "Preencha todos os campos obrigatorios." });
+  if (required.some((field) => !data[field])) return json(res, 422, { error: "Preencha todos os campos obrigatórios." });
   const cpf = onlyDigits(data.cpfcnpj);
   const formattedCpf = formatCpfDisplay(cpf);
   const phone = normalizePhone(data.celular);
-  if (!validCpf(cpf)) return json(res, 422, { error: "Informe um CPF valido." });
+  if (!validCpf(cpf)) return json(res, 422, { error: "Informe um CPF válido." });
   if (!validBirthDate(data.datanasc)) return json(res, 422, { error: "Informe a data de nascimento no formato DD/MM/AAAA." });
   if (!["F", "M"].includes(String(data.sexo))) return json(res, 422, { error: "Escolha o sexo." });
   if (!["S", "C", "D", "V"].includes(String(data.estadocivil))) return json(res, 422, { error: "Escolha o estado civil." });
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.email))) return json(res, 422, { error: "Informe um e-mail valido." });
-  if (!/^\d{2}9\d{8}$/.test(phone)) return json(res, 422, { error: "Informe um celular valido com DDD." });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.email))) return json(res, 422, { error: "Informe um e-mail válido." });
+  if (!/^\d{2}9\d{8}$/.test(phone)) return json(res, 422, { error: "Informe um celular válido com DDD." });
   const selectedVencimentoDay = vencimentoDayFor(data.vencimento);
-  if (!selectedVencimentoDay) return json(res, 422, { error: "Escolha uma data de vencimento valida." });
+  if (!selectedVencimentoDay) return json(res, 422, { error: "Escolha uma data de vencimento válida." });
   const selectedAvailabilityLabel = availabilityLabelFor(data.disponibilidade);
-  if (!selectedAvailabilityLabel) return json(res, 422, { error: "Escolha a disponibilidade para instalacao." });
+  if (!selectedAvailabilityLabel) return json(res, 422, { error: "Escolha a disponibilidade para instalação." });
   const documents = documentUploads(files);
   if (documents.errors.length) return json(res, 422, { error: documents.errors.join(" ") });
   const dailyLimitKeys = rateLimitKeys(req, data);
   if (!rateAllowed(dailyLimitKeys)) {
     addEvent("seguranca", "limite", { cpf: maskCpf(cpf), ip: clientIp(req), telefone: phone });
-    return json(res, 429, { error: "Limite diario atingido. Para evitar cadastros repetidos, permitimos no maximo 2 cadastros concluidos por dia." });
+    return json(res, 429, { error: "Limite diário atingido. Para evitar cadastros repetidos, permitimos no máximo 2 cadastros concluídos por dia." });
   }
 
   const address = {
@@ -1942,10 +2021,12 @@ async function handleCadastro(req, res) {
       message: contractId
         ? "Dados enviados com sucesso."
         : "Dados enviados com sucesso.",
-      protocolLabel: contractId ? "ID do contrato" : "ID do pre-cadastro",
+      protocolLabel: contractId ? "ID do contrato" : "ID do pré-cadastro",
       protocol: String(contractId || clientId || ""),
-      documentMessage: contractId
-        ? "Verifique seu e-mail para receber o contrato digital. Ele precisa ser assinado antes da chegada do tecnico."
+      documentMessage: !confirmationEmailReady()
+        ? "Guarde este número e aguarde o contato da SG Fibra para continuar o atendimento."
+        : contractId
+        ? "Verifique seu e-mail para receber o contrato digital. Ele precisa ser assinado antes da chegada do técnico."
         : "Verifique seu e-mail e aguarde o contato da SG Fibra para continuar o atendimento."
     };
     json(res, 200, responsePayload);
@@ -1958,7 +2039,7 @@ async function handleCadastro(req, res) {
     }
     if (isDuplicateCpfError(error)) {
       return json(res, 409, {
-        error: "Este CPF ja possui cadastro na SG Fibra. Fale com um atendente para localizar ou atualizar o cadastro."
+        error: "Este CPF já possui cadastro na SG Fibra. Fale com um atendente para localizar ou atualizar o cadastro."
       });
     }
     const fieldError = sgpFieldError(error);
@@ -1968,7 +2049,7 @@ async function handleCadastro(req, res) {
     const code = supportCode();
     console.error(`[SG cadastro ${code}]`, errorSummary(error));
     json(res, 502, {
-      error: "Nao foi possivel concluir agora. Envie o codigo para a SG Fibra verificar.",
+      error: "Não foi possível concluir agora. Envie o código para a SG Fibra verificar.",
       support: code
     });
   }
@@ -2006,6 +2087,10 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(303, { Location: "/admin", "Cache-Control": "no-store" });
       res.end();
       return;
+    }
+    if (req.method === "GET" && url.pathname === "/natal.svg") {
+      const decoration = fs.readFileSync(path.join(__dirname, "..", "imagens", "natal.svg"));
+      return send(res, 200, decoration, { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=86400" });
     }
     if (req.method === "GET" && (url.pathname === "/logo.png" || url.pathname === "/favicon.ico")) {
       const logo = fs.readFileSync(logoPath);

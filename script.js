@@ -119,7 +119,9 @@ if (hero) {
   const now = Date.now();
   const decemberStart = Date.parse("2026-12-01T00:00:00-03:00");
   const januaryStart = Date.parse("2027-01-01T00:00:00-03:00");
-  hero.classList.toggle("christmas", now >= decemberStart && now < januaryStart);
+  const christmas = now >= decemberStart && now < januaryStart;
+  hero.classList.toggle("christmas", christmas);
+  document.querySelector(".site-header .brand")?.classList.toggle("christmas", christmas);
 }
 
 if (hero && !prefersReducedMotion) {
