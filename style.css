@@ -2424,6 +2424,9 @@ a{
   overflow:hidden;
 }
 .app-options h3{
+  justify-content:center;
+  height:98px;
+  overflow:hidden;
   display:flex;
   align-items:center;
   gap:10px;
